@@ -149,6 +149,7 @@ func Evaluate(ctx context.Context, request Request) (Response, error) {
 	}
 
 	for _, ruleName := range uniqueRuleNames(rules) {
+		kind, _ := classifyRule(ruleName)
 		results, err := evalRule(ctx, compiler, data, input, pkg, ruleName)
 		if err != nil {
 			return Response{}, fmt.Errorf("evaluate %s.%s: %w", pkg, ruleName, err)
@@ -157,7 +158,7 @@ func Evaluate(ctx context.Context, request Request) (Response, error) {
 			result.ruleName = ruleName
 			metadata := metadataForResult(result, rules, ruleName)
 			addRuleMetadata(&result, metadata.Info)
-			switch metadata.Kind {
+			switch kind {
 			case failure:
 				response.Violations = append(response.Violations, result)
 			case warning:
@@ -214,23 +215,32 @@ func parseModules(policyText string) ([]module, error) {
 	var modules []module
 	var current strings.Builder
 	currentName := defaultPolicyFile
+	used := map[string]bool{}
 
-	flush := func() {
+	flush := func() error {
 		source := strings.TrimSpace(current.String())
 		if source == "" {
-			return
+			current.Reset()
+			return nil
 		}
+		if used[currentName] {
+			return fmt.Errorf("duplicate module filename %q", currentName)
+		}
+		used[currentName] = true
 		modules = append(modules, module{
 			Filename: currentName,
 			Source:   source,
 		})
 		current.Reset()
+		return nil
 	}
 
 	for _, line := range strings.Split(policyText, "\n") {
 		trimmed := strings.TrimSpace(line)
 		if strings.HasPrefix(trimmed, "# file:") {
-			flush()
+			if err := flush(); err != nil {
+				return nil, err
+			}
 			currentName = strings.TrimSpace(strings.TrimPrefix(trimmed, "# file:"))
 			if currentName == "" {
 				return nil, fmt.Errorf("empty module filename in # file marker")
@@ -240,7 +250,9 @@ func parseModules(policyText string) ([]module, error) {
 		current.WriteString(line)
 		current.WriteByte('\n')
 	}
-	flush()
+	if err := flush(); err != nil {
+		return nil, err
+	}
 
 	if len(modules) == 0 {
 		return nil, fmt.Errorf("no Rego modules provided")

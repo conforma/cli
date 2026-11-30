@@ -239,6 +239,27 @@ deny contains "bad input" if input.bad
 			want: "parse policy: no Rego modules provided",
 		},
 		{
+			name: "duplicate module filename",
+			request: Request{
+				Policy: `# file: main.rego
+package main
+
+import rego.v1
+
+deny contains "bad input" if input.bad
+
+# file: main.rego
+package main
+
+import rego.v1
+
+warn contains "bad input" if input.bad
+`,
+				Input: `{}`,
+			},
+			want: `parse policy: duplicate module filename "main.rego"`,
+		},
+		{
 			name: "compile policy",
 			request: Request{
 				Policy: `package main
@@ -260,6 +281,43 @@ deny contains "bad input" if missing.reference == true
 			require.Contains(t, err.Error(), tt.want)
 		})
 	}
+}
+
+func TestEvaluateClassifiesResultByQueriedRule(t *testing.T) {
+	response, err := Evaluate(context.Background(), Request{
+		Policy: `package main
+
+import rego.v1
+
+# METADATA
+# title: Warning metadata
+# custom:
+#   short_name: shared_code
+warn contains result if {
+	input.never
+	result := {
+		"code": "main.shared_code",
+		"msg": "warning should not fire",
+	}
+}
+
+deny contains result if {
+	input.bad
+	result := {
+		"code": "main.shared_code",
+		"msg": "deny should stay a violation",
+	}
+}
+`,
+		Input: `bad: true`,
+	})
+
+	require.NoError(t, err)
+	require.False(t, response.Success)
+	require.Len(t, response.Violations, 1)
+	require.Empty(t, response.Warnings)
+	require.Equal(t, "deny should stay a violation", response.Violations[0].Message)
+	require.Equal(t, "main.shared_code", response.Violations[0].Metadata["code"])
 }
 
 func TestEvaluateRejectsRestrictedBuiltins(t *testing.T) {
