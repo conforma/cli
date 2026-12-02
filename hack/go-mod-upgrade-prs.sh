@@ -25,6 +25,9 @@
 #   hack/go-mod-upgrade-prs.sh github.com/sigstore/fulcio --jira EC-1234
 #   hack/go-mod-upgrade-prs.sh github.com/sigstore/fulcio --ignore-tidy-error
 #
+# Without branch arguments, defaults to main and the active Pyxis content streams
+# (requires curl, yq, and access to gitlab.cee.redhat.com).
+#
 # The script is attended — it pauses for confirmation before creating each PR.
 #
 
@@ -78,7 +81,11 @@ PKG_HASH=$(printf '%s' "$PKG" | git hash-object --stdin)
 if [[ ${#POSITIONAL[@]} -gt 1 ]]; then
   BRANCHES=("${POSITIONAL[@]:1}")
 else
-  BRANCHES=(release-v0.8 release-v0.9 main)
+  BRANCH_OUTPUT=$(bash "$(dirname "${BASH_SOURCE[0]}")/active-release-branches.sh")
+  BRANCHES=()
+  while IFS= read -r branch; do
+    BRANCHES+=("$branch")
+  done <<< "$BRANCH_OUTPUT"
 fi
 
 # --- Configuration -----------------------------------------------------------

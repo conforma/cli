@@ -23,6 +23,9 @@
 #   hack/ubi-bump-prs.sh main                     # specific branch(es)
 #   hack/ubi-bump-prs.sh release-v0.8 main        # multiple specific branches
 #
+# Without branch arguments, defaults to main and the active Pyxis content streams
+# (requires curl, yq, and access to gitlab.cee.redhat.com).
+#
 # The script is attended — it pauses for confirmation before creating each PR.
 #
 
@@ -54,7 +57,11 @@ done
 if [[ ${#POSITIONAL[@]} -gt 0 ]]; then
   BRANCHES=("${POSITIONAL[@]}")
 else
-  BRANCHES=(release-v0.8 release-v0.9 main)
+  BRANCH_OUTPUT=$(bash "$(dirname "${BASH_SOURCE[0]}")/active-release-branches.sh")
+  BRANCHES=()
+  while IFS= read -r branch; do
+    BRANCHES+=("$branch")
+  done <<< "$BRANCH_OUTPUT"
 fi
 
 # --- Configuration -----------------------------------------------------------
