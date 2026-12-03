@@ -251,7 +251,11 @@ LICENSE_IGNORE=\
 -ignore 'node_modules/**' \
 -ignore 'hack/**/charts/**' \
 -ignore '.tekton/*.yaml' \
--ignore '.ec/**'
+-ignore '.ec/**' \
+-ignore '.fullsend/config.yaml' \
+-ignore '.github/workflows/fullsend.yaml' \
+-ignore '.github/workflows/prioritize.yml' \
+-ignore '.github/workflows/fullsend-fork-pr.yaml'
 
 LINT_TO_GITHUB_ANNOTATIONS='map(map(.)[])[][] as $$d | $$d.posn | split(":") as $$posn | "::warning file=\($$posn[0]),line=\($$posn[1]),col=\($$posn[2])::\($$d.message)"'
 
