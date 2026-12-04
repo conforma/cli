@@ -139,6 +139,10 @@ for tags in '["0.9", ""]' '["0.9", null]' '["0.9", "0.10\n"]'; do
   write_config "$tags"
   expect_failure 'unexpected Pyxis content stream tag:' bash "$SCRIPT"
 done
+for tags in '[0.10]' '["0.9", 0.10]'; do
+  write_config "$tags"
+  expect_failure 'expected a quoted string' bash "$SCRIPT"
+done
 expect_failure 'curl is required' env PATH="$WORKDIR/no-tools" "$BASH" "$SCRIPT"
 expect_failure 'yq is required' env PATH="$WORKDIR/only-curl" "$BASH" "$SCRIPT"
 
@@ -189,6 +193,16 @@ for maintenance in go-mod-upgrade-prs ubi-bump-prs; do
     exit 1
   fi
   passed "$maintenance does not fetch, switch branches, or inspect images on discovery failure"
+
+  echo "$maintenance stops before branch work on an unquoted numeric stream"
+  write_config '["0.9", 0.10]'
+  : > "$COMMAND_LOG"
+  expect_failure 'expected a quoted string' bash "$SCRIPT_DIR/$maintenance.sh" "${args[@]}"
+  if grep -Eq '^git (fetch|checkout|ls-tree|show)|^skopeo ' "$COMMAND_LOG"; then
+    echo 'Maintenance started despite an unquoted numeric stream' >&2
+    exit 1
+  fi
+  passed "$maintenance rejects the entire branch list when a stream is not a string"
 done
 
 printf '\nResults: %d passed, 0 failed\n' "$PASS"

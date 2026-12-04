@@ -50,6 +50,8 @@ tags_output=$(yq -r '
 tags=()
 while IFS= read -r tag; do
   # JSON quoting keeps empty or multiline tags visible for validation.
+  # Require JSON strings so numeric YAML scalars cannot change version precision.
+  [[ "$tag" == \"*\" ]] || fail "unexpected Pyxis content stream tag: $tag (expected a quoted string)"
   tag="${tag#\"}"
   tag="${tag%\"}"
   [[ "$tag" =~ ^[0-9]+\.[0-9]+$ ]] || fail "unexpected Pyxis content stream tag: $tag"
