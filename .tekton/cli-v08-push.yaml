@@ -257,6 +257,10 @@ spec:
         value: $(params.rewrite-timestamp)
       - name: OMIT_HISTORY
         value: $(params.omit-history)
+      # Hopefully fixes a mobster error in process-component-sbom task on release
+      # See https://redhat.atlassian.net/browse/KFLUXSPRT-9852 and its slack thread
+      - name: CONTEXTUALIZE_SBOM
+        value: "false"
       runAfter:
       - prefetch-dependencies
       taskRef:
