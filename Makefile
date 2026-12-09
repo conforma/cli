@@ -255,7 +255,8 @@ LICENSE_IGNORE=\
 -ignore '.fullsend/config.yaml' \
 -ignore '.github/workflows/fullsend.yaml' \
 -ignore '.github/workflows/prioritize.yml' \
--ignore '.github/workflows/fullsend-fork-pr.yaml'
+-ignore '.github/workflows/fullsend-fork-pr.yaml' \
+-ignore '.github/workflows/fullsend-poll-jira.yml'
 
 LINT_TO_GITHUB_ANNOTATIONS='map(map(.)[])[][] as $$d | $$d.posn | split(":") as $$posn | "::warning file=\($$posn[0]),line=\($$posn[1]),col=\($$posn[2])::\($$d.message)"'
 
