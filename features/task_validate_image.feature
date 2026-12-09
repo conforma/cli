@@ -110,8 +110,8 @@ Feature: Verify Enterprise Contract Tekton Tasks
         "sources": [
           {
             "policy": [
-              "github.com/conforma/policy//policy/release",
-              "github.com/conforma/policy//policy/lib"
+              "github.com/conforma/policy//policy/release?ref=286931c4235b22c46f010916621c08b4ff82f80c",
+              "github.com/conforma/policy//policy/lib?ref=286931c4235b22c46f010916621c08b4ff82f80c"
             ],
             "config": {
               "include": [
@@ -141,8 +141,8 @@ Feature: Verify Enterprise Contract Tekton Tasks
         "sources": [
           {
             "policy": [
-              "github.com/conforma/policy//policy/release",
-              "github.com/conforma/policy//policy/lib"
+              "github.com/conforma/policy//policy/release?ref=286931c4235b22c46f010916621c08b4ff82f80c",
+              "github.com/conforma/policy//policy/lib?ref=286931c4235b22c46f010916621c08b4ff82f80c"
             ],
             "config": {
               "include": [
