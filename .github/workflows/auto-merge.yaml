@@ -22,7 +22,7 @@ name: 'Auto merge'
 
 jobs:
   auto-merge:
-    uses: conforma/github-workflows/.github/workflows/auto-merge.yaml@8c5fb413e915fff685401ef21c4e309ecf130f7d # main
+    uses: conforma/github-workflows/.github/workflows/auto-merge.yaml@92705b6608d4597ef0e144bb2db752ad42155cd7 # main
     permissions:
       pull-requests: write
       contents: write
