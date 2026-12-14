@@ -49,6 +49,7 @@ formats for different consumers:
 * **VSA** (Verification Summary Attestation) — a signed attestation recording
   the verification result, which can be stored and checked later to avoid
   redundant re-validation
+  _(deprecated — xref:vsa-deprecation.adoc[avoid adopting VSA for new integrations])_
 * **Policy Input** — the raw data sent to the policy engine, useful for
   debugging and policy development
 
