@@ -84,7 +84,7 @@ func fetchPolicyCmd() *cobra.Command {
 
 			Fetching policies from an OPA bundle (OCI image):
 
-			  ec fetch policy --source quay.io/enterprise-contract/ec-release-policy:latest
+			  ec fetch policy --source quay.io/conforma/release-policy:latest
 
 			Notes:
 

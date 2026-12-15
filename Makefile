@@ -402,7 +402,7 @@ dev: push-image task-bundle ## Push the ec and v-e-c Task Bundle to the kind clu
 	@rm "$(TASKS)"
 
 TASK_TAG ?= latest
-TASK_REPO ?= quay.io/enterprise-contract/ec-task-bundle
+TASK_REPO ?= quay.io/conforma/tekton-task
 TASKS ?= tasks/verify-enterprise-contract/0.1/verify-enterprise-contract.yaml,tasks/verify-conforma-konflux-ta/0.1/verify-conforma-konflux-ta.yaml
 ifneq (,$(findstring localhost:,$(TASK_REPO)))
 SKOPEO_ARGS=--src-tls-verify=false --dest-tls-verify=false
