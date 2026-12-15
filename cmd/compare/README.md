@@ -40,8 +40,8 @@ Compare policies with different versions or digests to ensure they're functional
 ec compare policy-with-tag.yaml policy-with-digest.yaml
 
 # Example: These are equivalent
-# policy1: oci::quay.io/enterprise-contract/ec-release-policy:latest
-# policy2: oci::quay.io/enterprise-contract/ec-release-policy:latest@sha256:abc123...
+# policy1: oci::quay.io/conforma/release-policy:latest
+# policy2: oci::quay.io/conforma/release-policy:latest@sha256:abc123...
 ```
 
 ### 2. Configuration Validation
@@ -122,17 +122,17 @@ Sources are grouped into "buckets" based on their **normalized** policy and data
 ```yaml
 sources:
   - name: "Source A"
-    policy: ["oci::quay.io/enterprise-contract/ec-release-policy:latest"]
+    policy: ["oci::quay.io/conforma/release-policy:latest"]
     data: ["oci::quay.io/redhat-appstudio-tekton-catalog/data-acceptable-bundles:latest"]
   - name: "Source B" 
-    policy: ["oci::quay.io/enterprise-contract/ec-release-policy:latest@sha256:40a767fc4df3aa5bacd9fc8d16435b3bbb3edfe5db2e6b3c17d396f4ba38d711"]
+    policy: ["oci::quay.io/conforma/release-policy:latest@sha256:40a767fc4df3aa5bacd9fc8d16435b3bbb3edfe5db2e6b3c17d396f4ba38d711"]
     data: ["oci::quay.io/redhat-appstudio-tekton-catalog/data-acceptable-bundles:latest@sha256:abc123def456"]
 ```
 
 **After digest stripping:**
 ```yaml
 # Both sources become:
-policy: ["oci::quay.io/enterprise-contract/ec-release-policy:latest"]
+policy: ["oci::quay.io/conforma/release-policy:latest"]
 data: ["oci::quay.io/redhat-appstudio-tekton-catalog/data-acceptable-bundles:latest"]
 ```
 
@@ -312,7 +312,7 @@ type PolicyBucket struct {
 ```yaml
 sources:
   - name: "Release Policies"
-    policy: ["oci::quay.io/enterprise-contract/ec-release-policy:latest"]
+    policy: ["oci::quay.io/conforma/release-policy:latest"]
     data: ["oci::quay.io/redhat-appstudio-tekton-catalog/data-acceptable-bundles:latest"]
     ruleData: {"timeout": 30, "retries": 3}
     config:
@@ -329,7 +329,7 @@ sources:
 ```yaml
 sources:
   - name: "Release Policies"  
-    policy: ["oci::quay.io/enterprise-contract/ec-release-policy:latest@sha256:40a767fc4df3aa5bacd9fc8d16435b3bbb3edfe5db2e6b3c17d396f4ba38d711"]
+    policy: ["oci::quay.io/conforma/release-policy:latest@sha256:40a767fc4df3aa5bacd9fc8d16435b3bbb3edfe5db2e6b3c17d396f4ba38d711"]
     data: ["oci::quay.io/redhat-appstudio-tekton-catalog/data-acceptable-bundles:latest@sha256:def456"]
     ruleData: {"retries": 3, "timeout": 30}
     config:
@@ -345,7 +345,7 @@ sources:
 **Normalized Bucket (both policies):**
 ```go
 PolicyBucket{
-    PolicyURIs: ["oci::quay.io/enterprise-contract/ec-release-policy:latest"],
+    PolicyURIs: ["oci::quay.io/conforma/release-policy:latest"],
     DataURIs:   ["oci::quay.io/redhat-appstudio-tekton-catalog/data-acceptable-bundles:latest"],
     RuleData:   {"retries": 3, "timeout": 30}, // Canonicalized
     Include:    ["@slsa3", "pkg"],             // pkg.* → pkg, sorted

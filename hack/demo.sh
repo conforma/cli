@@ -50,7 +50,7 @@ spec:
     - git::https://github.com/conforma/policy//example/data
     name: Default Conforma policy
     policy:
-    - quay.io/enterprise-contract/ec-release-policy:latest
+    - quay.io/conforma/release-policy:latest
 EOF
 
 while read -r IMG

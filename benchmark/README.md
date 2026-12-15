@@ -18,6 +18,11 @@ times.
   `EC_STRESS_COMPONENTS` (default 10) and `EC_STRESS_WORKERS` (default 35) to
   control the workload.
 
+The benchmark data pins a historical release-policy artifact by digest. That
+digest is available from `quay.io/enterprise-contract/ec-release-policy`, but
+is not published under `quay.io/conforma/release-policy`; keep the benchmark
+reference unchanged unless intentionally refreshing its input data.
+
 ## Baseline and regression detection
 
 The stress benchmark stores a performance baseline in
