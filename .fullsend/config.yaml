@@ -22,6 +22,20 @@ agents:
       source: customized/harness/fix.yaml
     - name: review
       source: customized/harness/review.yaml
+      # The overlay's env.runner/env.sandbox additions in
+      # customized/harness/review.yaml are silently dropped by the base
+      # composition bug (fullsend-ai/fullsend#9384), so reviews run at the
+      # upstream default severity threshold ("low"). Re-apply the threshold
+      # here via the config.yaml harness block (fullsend-ai/fullsend#9422,
+      # ADR 0162), which is resolved after base composition and so bypasses
+      # that bug. Only vars already present in the base harness can be
+      # overridden this way; REVIEW_FINDING_SEVERITY_THRESHOLD qualifies.
+      harness:
+          env:
+              runner:
+                  REVIEW_FINDING_SEVERITY_THRESHOLD: "high"
+              sandbox:
+                  REVIEW_FINDING_SEVERITY_THRESHOLD: "high"
     - name: retro
       source: customized/harness/retro.yaml
 allowed_remote_resources:
