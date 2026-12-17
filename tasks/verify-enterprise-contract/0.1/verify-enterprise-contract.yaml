@@ -462,9 +462,9 @@ spec:
       computeResources:
         requests:
           cpu: 100m
-          memory: 256Mi
+          memory: 512Mi
         limits:
-          memory: 256Mi
+          memory: 512Mi
       image: quay.io/conforma/cli:latest
       imagePullPolicy: IfNotPresent
       onError: continue  # progress even if the step fails so we can see the debug logs
