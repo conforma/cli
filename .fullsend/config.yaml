@@ -8,7 +8,7 @@ tracker:
         allowed_targets: {}
         poll:
             enabled: true
-            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage", "ready-to-code")
+            query: statusCategory != Done AND updated > -1week AND component = "cli"
 roles:
     - fullsend
     - triage
@@ -18,11 +18,21 @@ roles:
     - retro
     - prioritize
 agents:
+    - name: triage
+      trigger: event.entity.kind == "work_item" && ((event.transition.kind == "label_changed" && event.transition.label.name in ["ready-for-triage", "fs:triage:ready"] && event.transition.label.action == "added") || (event.transition.kind == "comment_added" && has(event.transition.comment.command) && event.transition.comment.command == "/fs-triage" && event.actor.kind == "human"))
+      harness:
+        env:
+            runner:
+                JIRA_DUPLICATE_TRANSITION: Refinement
+                JIRA_NOT_PLANNED_TRANSITION: Refinement
+                JIRA_SPLIT_TRANSITION: Refinement
     - name: code
       harness:
         env:
             runner:
                 GITHUB_SIGNED_COMMITS: 'true'
+                CODE_JIRA_STARTED_TRANSITION: 'In Progress'
+                CODE_JIRA_PR_READY_TRANSITION: 'Review'
     - name: fix
       harness:
         env:
