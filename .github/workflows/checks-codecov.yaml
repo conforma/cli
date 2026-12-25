@@ -62,7 +62,7 @@ jobs:
           cache: false
 
       - name: Check go versions
-        uses: conforma/github-workflows/golang-version-check@92705b6608d4597ef0e144bb2db752ad42155cd7 # main
+        uses: conforma/github-workflows/golang-version-check@375a3184ed0401a4ceb9ab0420ae355f0439c897 # main
 
       - name: Show git sha and commit subject
         run: git log --oneline -n1
